@@ -8,7 +8,7 @@ One installer for Apple Silicon and Intel Macs running macOS 13 Ventura or later
 
 ![HistCite Mac, an open-source macOS citation analysis app, showing a literature list and a citation graph](docs/images/histcite_mac_cover.png)
 
-HistCite Mac is an independent implementation by `yangcc-lab`. It follows workflows from the original HistCite, developed by Eugene Garfield and collaborators. [Project identity and attribution](docs/project-identity.md)
+To bring HistCite's citation analysis workflow to macOS, `yangcc-lab` built HistCite Mac. Eugene Garfield and collaborators developed the original HistCite. [Project background and credits](docs/project-identity.md)
 
 ## Watch HistCite Mac in 60 seconds
 

@@ -6,7 +6,7 @@ HistCite Mac 是一款免费开源的 macOS 原生引文分析工具。导入 We
 
 同一个 Universal DMG 支持运行 macOS 13 Ventura 及以上版本的 Apple Silicon 和 Intel Mac。
 
-HistCite Mac 由 `yangcc-lab` 独立开发，参考 Eugene Garfield 及其合作团队开发的原版 HistCite 的工作流程。[项目身份与原版贡献说明](project-identity.md#简体中文)
+为了让研究人员能在 macOS 上使用 HistCite 的引文分析流程，`yangcc-lab` 开发了 HistCite Mac。原版 HistCite 由 Eugene Garfield 及其合作团队开发。[项目背景与贡献](project-identity.md#简体中文)
 
 ## 下载安装
 
