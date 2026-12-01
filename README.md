@@ -1,5 +1,7 @@
 # HistCite Mac
 
+![HistCite Mac, an open-source macOS citation analysis app, showing a literature list and a citation graph](docs/images/histcite_mac_cover.png)
+
 **An independent macOS project by `yangcc-lab`, not an official HistCite release.** The original HistCite was developed by Eugene Garfield and collaborators; this project is not affiliated with that team. [Project identity and attribution](docs/project-identity.md).
 
 **HistCite Mac is a free, native macOS app for Web of Science citation analysis and visualization.**
@@ -73,7 +75,17 @@ Open HistCite Mac and choose **File → Open collection…** to load your files.
 
 **Try the sample collection:** the DMG includes `demo-wos.txt`, with 12 fictional papers. Copy it to your Mac and import it to explore the tables, citation indicators and Graph Maker before using your own research data.
 
-![Literature list and citation indicators, using fictional demonstration records](docs/images/records.png)
+Figure 1 shows the literature list grouped by publication year.
+
+**Figure 1**
+
+*Literature Records Grouped by Publication Year in HistCite Mac*
+
+<p align="center">
+  <a href="docs/images/records.png"><img src="docs/images/records.png" width="86%" alt="Read-only HTML literature list grouped by publication year, with LCS, GCS, LCR and CR shown in columns on the right"></a>
+</p>
+
+*Note.* The screenshot shows a read-only HTML export of the 12 records included with the app for practice. LCS counts citations from the collection, GCS gives the citation count at the time of Web of Science export, LCR counts the references matched within the collection, and CR is the total reference count for a record.
 
 ## What can you do?
 
@@ -114,9 +126,17 @@ Use the graph to investigate which earlier studies are cited by later work, or f
 - Hover over a node to see its citation information.
 - Click a node to open the paper's details.
 
-This makes relationships recorded across many reference lists easier to inspect and follow back to individual papers.
+This makes relationships recorded across many reference lists easier to inspect and follow back to individual papers (see Figure 2).
 
-![Graph Maker showing citation relationships in the fictional demonstration collection](docs/images/graph.png)
+**Figure 2**
+
+*Citation Historiograph in Graph Maker*
+
+<p align="center">
+  <a href="docs/images/graph.png"><img src="docs/images/graph.png" width="86%" alt="Graph Maker view with publication years and settings on the left and circular paper nodes connected by citation arrows on the right"></a>
+</p>
+
+*Note.* Each node represents a paper and is positioned by publication year. Arrows point from citing papers to cited papers. The graph uses the same practice records as Figure 1.
 
 ### 4. Organize, correct and merge bibliographic records
 

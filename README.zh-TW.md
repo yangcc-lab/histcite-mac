@@ -1,5 +1,7 @@
 # HistCite Mac
 
+![HistCite Mac，開源 macOS 引文分析工具，展示文獻清單與引文圖](docs/images/histcite_mac_cover.png)
+
 **這是`yangcc-lab`獨立開發的 macOS 專案，並非原版 HistCite 的官方發行版。** 原版 HistCite 由 Eugene Garfield 與合作團隊開發；本專案與原團隊沒有隸屬關係。[專案身分與原版貢獻說明](docs/project-identity.md#繁體中文)。
 
 **HistCite Mac 是免費開源的 Mac 原生引文分析工具，可匯入 Web of Science 文獻、分析 LCS／GCS，並繪製引用關係圖。**
@@ -73,7 +75,17 @@ HistCite Mac 可直接讀取匯出的 `.txt` 檔案。如果文獻分成多批�
 
 **還沒有準備自己的研究資料？** 安裝檔附有 `demo-wos.txt`，包含 12 筆虛構文獻。將範例檔複製到 Mac 後，即可匯入，熟悉文獻清單、引用指標與 Graph Maker 的操作。
 
-![文獻列表與引用計量；畫面使用虛構示範資料](docs/images/records.png)
+圖 1 顯示文獻清單按出版年份分組時的畫面。
+
+**圖 1**
+
+*HistCite Mac 依出版年份分組的文獻清單*
+
+<p align="center">
+  <a href="docs/images/records.png"><img src="docs/images/records.png" width="86%" alt="唯讀 HTML 檢視中的文獻清單，依出版年份分組，右側並列 LCS、GCS、LCR 和 CR 四欄"></a>
+</p>
+
+*註。* 畫面取自 HistCite Mac 匯出的唯讀 HTML 檢視，使用專案隨附的 12 筆練習紀錄。LCS 是集合內被引次數，GCS 是 WoS 匯出時記錄的被引次數，LCR 是該筆文獻的參考文獻中可在集合內找到的筆數，CR 是該筆文獻的參考文獻總數。
 
 ## 可以做什麼？
 
@@ -114,9 +126,17 @@ HistCite Mac 可直接讀取匯出的 `.txt` 檔案。如果文獻分成多批�
 - 將滑鼠移至節點，查看文獻提示。
 - 點擊節點，開啟對應的文獻詳情。
 
-Graph Maker 讓原本分散於多筆參考文獻清單中的引用資訊，成為可以觀察、並回到個別文獻追查的關係。
+Graph Maker 讓原本分散於多筆參考文獻清單中的引用資訊，成為可以觀察、並回到個別文獻追查的關係（見圖 2）。
 
-![Graph Maker；畫面使用虛構示範資料](docs/images/graph.png)
+**圖 2**
+
+*Graph Maker 顯示的引文編年圖*
+
+<p align="center">
+  <a href="docs/images/graph.png"><img src="docs/images/graph.png" width="86%" alt="Graph Maker 引文圖，左側是年份及設定，右側以圓形節點及箭頭表示文獻與引用"></a>
+</p>
+
+*註。* 每個圓形代表一筆文獻，位置依出版年份排列，箭頭從引用文獻指向被引文獻。圖中使用與圖 1 相同的練習紀錄。
 
 ### 4. 整理、修正與合併書目資料
 
