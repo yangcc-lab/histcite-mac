@@ -1,0 +1,80 @@
+name: Classify changes
+
+on:
+  workflow_call:
+    outputs:
+      docs_only:
+        description: Only regular Markdown files and documentation images changed
+        value: ${{ jobs.classify.outputs.docs_only }}
+
+permissions:
+  contents: read
+
+jobs:
+  classify:
+    name: Classify changed files
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    outputs:
+      docs_only: ${{ steps.scope.outputs.docs_only }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        if: github.event_name == 'pull_request' || github.event_name == 'push'
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Select checks for the change
+        id: scope
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import subprocess
+
+          regular_modes = {b"000000", b"100644"}
+          image_suffixes = (b".png", b".jpg", b".jpeg", b".gif", b".webp")
+
+          def is_documentation(path):
+              if path.endswith(b".md"):
+                  return b"/" not in path or path.startswith(b"docs/")
+              return path.startswith(b"docs/images/") and path.endswith(image_suffixes)
+
+          def changes_are_docs_only():
+              base = os.environ["BASE_SHA"]
+              head = os.environ["GITHUB_SHA"]
+              if os.environ["GITHUB_EVENT_NAME"] not in {"pull_request", "push"} or not base:
+                  return False
+
+              # Compare the PR merge commit with its base, or the whole push with
+              # its previous tip. Unavailable or unrelated revisions use full CI.
+              subprocess.run(["git", "merge-base", "--is-ancestor", base, head], check=True)
+              # Treat renames as delete/add pairs. Raw modes exclude symlinks,
+              # executable files, and submodules from the documentation shortcut.
+              raw = subprocess.check_output([
+                  "git", "diff", "--raw", "-z", "--no-renames",
+                  "--ignore-submodules=none", base, head, "--",
+              ])
+              fields = raw.split(b"\0")[:-1]
+              if not fields or len(fields) % 2:
+                  return False
+
+              for metadata, path in zip(fields[::2], fields[1::2]):
+                  old_mode, new_mode, *_ = metadata.split()
+                  if (
+                      old_mode.removeprefix(b":") not in regular_modes
+                      or new_mode not in regular_modes
+                      or not is_documentation(path)
+                  ):
+                      return False
+              return True
+
+          try:
+              docs_only = changes_are_docs_only()
+          except subprocess.CalledProcessError:
+              docs_only = False
+
+          print("Documentation-only checks" if docs_only else "Full checks")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              print(f"docs_only={str(docs_only).lower()}", file=output)
+          PY

@@ -10,20 +10,34 @@ permissions:
   contents: read
 
 jobs:
+  changes:
+    uses: ./.github/workflows/change-scope.yml
+
   core:
     name: Rust tests
+    needs: changes
+    if: ${{ always() }}
     runs-on: ubuntu-latest
     strategy:
       matrix:
         rust: ['1.99.1', stable]
     steps:
+      # Keep both required matrix check names for documentation-only updates.
+      - name: Report documentation-only change
+        if: needs.changes.result == 'success' && needs.changes.outputs.docs_only == 'true'
+        run: echo "Rust tests are only needed for changes outside documentation."
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        if: needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true'
       - name: Select Rust
+        if: needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true'
         run: rustup default "${{ matrix.rust }}"
       - run: cargo test --locked
+        if: needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true'
 
   interactions:
     name: Demo and interactions
+    needs: changes
+    if: ${{ always() && (needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true') }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -38,6 +52,8 @@ jobs:
 
   macos:
     name: Mac app build
+    needs: changes
+    if: ${{ always() && (needs.changes.result != 'success' || needs.changes.outputs.docs_only != 'true') }}
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
