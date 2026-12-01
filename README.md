@@ -15,6 +15,7 @@ HistCite Mac is an independently developed macOS bibliometric tool with a Rust a
 macOS 13 Ventura or later · Apple Silicon and Intel Macs · Free and open source
 
 - **Using HistCite Mac for research?** Follow the [citation analysis tutorial](docs/citation-analysis.md) to import your Web of Science export, trace a reference and draw a citation graph. See the [direct-import check on two original WoS exports](docs/compatibility.md#direct-import-check).
+- Browse the [HistCite resource collection](docs/histcite_resources.md) for HistCite versions, Web of Science exports, citation metrics and published historiographs. The collection is in Traditional Chinese.
 - **Interested in the implementation?** Read [how a reference becomes a citation link](docs/citation-matching.md), or start with the [developer guide](docs/development.md) to build, test or contribute.
 
 [![Security checks](https://github.com/yangcc-lab/histcite-mac/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/yangcc-lab/histcite-mac/actions/workflows/security.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/yangcc-lab/histcite-mac/badge)](https://scorecard.dev/viewer/?uri=github.com/yangcc-lab/histcite-mac)
