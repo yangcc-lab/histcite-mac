@@ -8,7 +8,7 @@ HistCite Mac 是免費開源的 macOS 原生引文分析工具，可直接讀取
 
 ![HistCite Mac 的文獻清單與引文圖](docs/images/histcite_mac_cover.png)
 
-HistCite Mac 由 `yangcc-lab` 獨立實作，參照原版 HistCite 的工作流程。原版由 Eugene Garfield 與合作團隊開發。[專案身分與原版貢獻說明](docs/project-identity.md#繁體中文)
+為了讓研究者能在 macOS 上使用 HistCite 的引文分析流程，`yangcc-lab` 開發了 HistCite Mac。原版 HistCite 由 Eugene Garfield 與合作團隊開發。[專案背景與貢獻](docs/project-identity.md#繁體中文)
 
 ## 60 秒看 HistCite Mac 實際操作
 
