@@ -115,3 +115,5 @@ python3 scripts/package_graphviz_source.py
 ```
 
 `vendor/graphviz-2.2.1/` is an ignored working directory. Keep modifications to the portable build under its existing CPL 1.0 terms, and retain the BSD-3-Clause notice on the sorting adapter. See [third-party notices](../ui/THIRD-PARTY.txt).
+
+<!-- Verify documentation-only CI on this temporary branch. -->
